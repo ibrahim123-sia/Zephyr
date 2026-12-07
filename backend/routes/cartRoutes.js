@@ -204,6 +204,14 @@ router.post("/merge", protect, async (req, res) => {
     const guestCart = await Cart.findOne({ guestId });
     const userCart = await Cart.findOne({ user: req.user._id });
 
+    // A logged-in user's cart can carry the guestId too; never merge a cart into itself
+    // (that doubled every quantity at checkout).
+    if (guestCart && userCart && guestCart._id.equals(userCart._id)) {
+      userCart.guestId = undefined;
+      await userCart.save();
+      return res.status(200).json(userCart);
+    }
+
     if (guestCart) {
       if (guestCart.products.length === 0) {
         return res.status(400).json({ message: "guest cart is empty" });
