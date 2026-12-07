@@ -7,6 +7,11 @@ const product = require("./data/products");
 
 dotenv.config();
 
+if (!process.env.SEED_ADMIN_EMAIL || !process.env.SEED_ADMIN_PASSWORD) {
+  console.error("Set SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD (a strong password) before seeding.");
+  process.exit(1);
+}
+
 // connect to DB
 mongoose.connect(process.env.MONGODB_URI);
 
@@ -20,8 +25,8 @@ const seedData = async () => {
     // create a default admin user
     const createdUser = await User.create({
       name: "Zephyr Admin",
-      email: "developers@yesautomotiveservices.com",
-      password: "123456",
+      email: process.env.SEED_ADMIN_EMAIL,
+      password: process.env.SEED_ADMIN_PASSWORD,
       role: "admin",
       isVerified: true,
     });

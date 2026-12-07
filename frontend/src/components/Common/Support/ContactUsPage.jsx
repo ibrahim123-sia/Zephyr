@@ -1,13 +1,22 @@
 import React, { useState } from "react";
-import { toast } from "react-toastify";
+import { WHATSAPP_DISPLAY, whatsappLink } from "../../../config/site";
 
 const ContactUsPage = () => {
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const form = new FormData(e.target);
+    const lines = [
+      `Hi! Message from the Zephyr demo store contact page.`,
+      `Name: ${form.get("name")}`,
+      `Email: ${form.get("email")}`,
+      form.get("phone") ? `Phone: ${form.get("phone")}` : null,
+      `Subject: ${form.get("subject")}`,
+      `${form.get("message")}`,
+    ].filter(Boolean);
+    window.open(whatsappLink(lines.join("\n")), "_blank", "noopener");
     setSubmitted(true);
-    toast.success("Your message has been sent! We will get back to you shortly.");
     e.target.reset();
     setTimeout(() => setSubmitted(false), 3000);
   };
@@ -77,7 +86,7 @@ const ContactUsPage = () => {
               type="submit"
               className="w-full bg-zephyr-noir text-zephyr-ivory hover:bg-zephyr-gold py-3 px-6 rounded-sm font-medium uppercase text-sm tracking-widest transition-all duration-200"
             >
-              {submitted ? "Message Sent!" : "Send Message"}
+              {submitted ? "Opening WhatsApp…" : "Send on WhatsApp"}
             </button>
           </form>
         </div>
@@ -91,22 +100,16 @@ const ContactUsPage = () => {
                 <p className="text-zephyr-umber/70 mt-1">Karachi, Pakistan</p>
               </div>
               <div>
-                <h4 className="font-semibold text-zephyr-umber">Phone</h4>
+                <h4 className="font-semibold text-zephyr-umber">WhatsApp</h4>
                 <p className="text-zephyr-umber/70 mt-1">
-                  <a href="tel:+923000000000" className="hover:text-zephyr-gold transition-colors">
-                    +92 3XX XXXXXXX
+                  <a href={whatsappLink("Hi! I have a question about Zephyr (demo store).")} target="_blank" rel="noopener noreferrer" className="hover:text-zephyr-gold transition-colors">
+                    {WHATSAPP_DISPLAY}
                   </a>
-                  <br />
-                  Customer Support: Mon-Sat, 10AM-7PM
                 </p>
               </div>
               <div>
-                <h4 className="font-semibold text-zephyr-umber">Email</h4>
-                <p className="text-zephyr-umber/70 mt-1">
-                  <a href="mailto:developers@yesautomotiveservices.com" className="hover:text-zephyr-gold transition-colors">
-                    developers@yesautomotiveservices.com
-                  </a>
-                </p>
+                <h4 className="font-semibold text-zephyr-umber">About this store</h4>
+                <p className="text-zephyr-umber/70 mt-1">Demo store by SIA Technologies. Messages go to SIA on WhatsApp.</p>
               </div>
             </div>
           </div>

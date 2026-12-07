@@ -24,9 +24,9 @@ const FeaturesPage = () => {
         "A straightforward 14-day return policy on unopened bottles — no runaround.",
     },
     {
-      title: "Flexible Payment",
+      title: "Cash on Delivery",
       description:
-        "Pay by JazzCash mobile wallet or Cash on Delivery — whichever is easier for you.",
+        "Pay the courier when your order arrives.",
     },
     {
       title: "Responsive Support",

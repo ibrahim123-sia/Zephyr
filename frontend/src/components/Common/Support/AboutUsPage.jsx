@@ -14,6 +14,13 @@ const AboutUsPage = () => {
           mass-produced. Every bottle we sell is chosen for its character, not
           just its name.
         </p>
+        <p className="mt-4 text-sm text-zephyr-umber/60 max-w-2xl mx-auto">
+          Zephyr is a demo store built by{" "}
+          <a href="https://siatechpk.vercel.app" target="_blank" rel="noopener noreferrer" className="underline hover:text-zephyr-gold">
+            SIA Technologies
+          </a>{" "}
+          to show what a custom online store can do.
+        </p>
       </div>
 
       <div className="grid md:grid-cols-2 gap-12 items-center mb-20">

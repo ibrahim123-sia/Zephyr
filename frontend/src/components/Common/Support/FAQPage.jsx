@@ -12,7 +12,7 @@ const FAQPage = () => {
         {
           question: "What payment methods do you accept?",
           answer:
-            "We accept JazzCash mobile wallet payments and Cash on Delivery. Choose whichever suits you at checkout.",
+            "We accept Cash on Delivery: you pay the courier when your order arrives. Any other payment options are shown at checkout.",
         },
         {
           question: "How long does shipping take?",
