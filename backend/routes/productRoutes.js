@@ -246,7 +246,8 @@ router.get("/", async (req, res) => {
           sort = { price: -1 };
           break;
         case "popularity":
-          sort = { rating: -1 };
+          // No customer reviews on a demo store, so "popular" means featured first, then newest.
+          sort = { isFeatured: -1, createdAt: -1 };
           break;
         default:
           break;
@@ -264,12 +265,12 @@ router.get("/", async (req, res) => {
 });
 
 //@route GET /api/products/best-seller
-//@desc Retrive best seller product base on highest rating
+//@desc Retrieve the best seller: the first featured product (newest first)
 //@access public
 
 router.get("/best-seller", async (req, res) => {
   try {
-    const bestSeller = await Product.findOne().sort({ rating: -1 });
+    const bestSeller = await Product.findOne().sort({ isFeatured: -1, createdAt: -1 });
 
     if (bestSeller) {
       res.json(bestSeller);

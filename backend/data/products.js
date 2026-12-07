@@ -27,8 +27,6 @@ const products = [
         altText: "Noir Absolu bottle on sand",
       },
     ],
-    rating: 4.7,
-    numReviews: 18,
   },
   {
     name: "Velvet Oud",
@@ -54,8 +52,6 @@ const products = [
         altText: "Velvet Oud bottle on display",
       },
     ],
-    rating: 4.9,
-    numReviews: 27,
   },
   {
     name: "Jardin Blanc",
@@ -80,8 +76,6 @@ const products = [
         altText: "Jardin Blanc bottle with dried roses",
       },
     ],
-    rating: 4.6,
-    numReviews: 21,
   },
   {
     name: "Cote d'Azur",
@@ -107,8 +101,6 @@ const products = [
         altText: "Cote d'Azur bottle with starfish",
       },
     ],
-    rating: 4.5,
-    numReviews: 14,
   },
   {
     name: "Ambre Nuit",
@@ -133,8 +125,6 @@ const products = [
         altText: "Ambre Nuit bottle on sand",
       },
     ],
-    rating: 4.8,
-    numReviews: 33,
   },
   {
     name: "Rose de Mai",
@@ -160,8 +150,6 @@ const products = [
         altText: "Rose de Mai bottle with dried roses",
       },
     ],
-    rating: 4.4,
-    numReviews: 11,
   },
   {
     name: "Cuir Fume",
@@ -186,8 +174,6 @@ const products = [
         altText: "Cuir Fume, elegant evening presentation",
       },
     ],
-    rating: 4.9,
-    numReviews: 19,
   },
   {
     name: "Neroli Sauvage",
@@ -213,8 +199,6 @@ const products = [
         altText: "Neroli Sauvage bottle with starfish",
       },
     ],
-    rating: 4.3,
-    numReviews: 9,
   },
   {
     name: "Santal Doux",
@@ -239,8 +223,6 @@ const products = [
         altText: "Santal Doux bottle on display",
       },
     ],
-    rating: 4.6,
-    numReviews: 16,
   },
   {
     name: "Fleur de Nuit",
@@ -266,8 +248,6 @@ const products = [
         altText: "Fleur de Nuit bottle with dried roses",
       },
     ],
-    rating: 4.9,
-    numReviews: 24,
   },
 ];
 
